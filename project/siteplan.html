@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Website planning document for Tech Class Toolkit, a guide to activities and tools for middle school technology teachers.">
+  <meta name="author" content="Elio Diaz Jimenez">
+  <title>TCT - Tech Class Toolkit | Website Planning Document</title>
+  <link rel="stylesheet" href="siteplan.css">
+</head>
+<body>
+  <!-- The content follows the W04 proposal and the student's design decisions. OpenAI Codex assisted with English wording, HTML, CSS, and verification. -->
+  <header class="page-header">
+    <div class="page-width">
+      <p>Website Planning Document</p>
+      <h1>TCT - Tech Class Toolkit</h1>
+    </div>
+  </header>
+
+  <main class="page-width">
+    <section>
+      <h2>Site Name</h2>
+      <p>I chose this name because I thought the acronym TCT sounded cool. “Toolkit” fits because teachers can find practical activities and tools for their classes in one place.</p>
+    </section>
+
+    <section id="site-purpose">
+      <h2>Site Purpose</h2>
+      <p>TCT helps middle school technology teachers find tools and resources that make their work easier. Its main section is an activity catalog where teachers can filter short lessons by grade level and save their favorites. Each lesson includes objectives, materials, and instructions.</p>
+      <p>The site showcases my work through Ary the Parrot for cultural consulting and EvaluatIA.net for classroom assessments. It also features Habilmind and Cisco Networking Academy (NetAcad) as resources for teachers. The Resources page will collect printable checklists and links.</p>
+
+      <div class="project-previews">
+        <figure>
+          <img class="project-screenshot" src="images/evaluatia-assessments.webp" width="1440" height="960" loading="lazy" alt="EvaluatIA assessment template editor showing the template library and a sample social studies assessment">
+          <figcaption>
+            <strong>EvaluatIA.net</strong>
+            <a href="images/evaluatia-assessments.webp">Open full-size editor screenshot</a>
+          </figcaption>
+        </figure>
+        <figure>
+          <img src="images/ary-the-parrot.webp" width="768" height="1024" loading="lazy" alt="Photograph of the red, green, and purple Ary robot perched on its stand">
+          <figcaption>
+            <strong>Ary the Parrot</strong>
+            Cultural consulting
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section>
+      <h2>Scenarios</h2>
+      <ol>
+        <li>What tools are available, and how can they help me with my teaching?</li>
+        <li>Where can I browse tools by category and read a short description of each one so I can choose the right tool for my class?</li>
+      </ol>
+    </section>
+
+    <section>
+      <h2>Color Schema</h2>
+      <ul class="palette">
+        <li><span class="swatch swatch-blue" aria-hidden="true"></span> <strong>Deep blue #214A73</strong> for headings, navigation, and text on light backgrounds.</li>
+        <li><span class="swatch swatch-green" aria-hidden="true"></span> <strong>Soft green #E0F1E5</strong> for the backgrounds of featured sections and resource cards.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Typography</h2>
+      <ul>
+        <li><strong class="font-heading">Georgia</strong> for the site title and section headings.</li>
+        <li><strong>Arial</strong> for body text, navigation, and labels.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Wireframes</h2>
+      <p>Both home page layouts start with a short welcome, followed by a preview of the activity catalog and a tools section. The tools can be grouped by category, with a short description on each card.</p>
+
+      <div class="wireframes">
+        <figure class="wireframe wireframe-mobile">
+          <figcaption>Mobile Home Page</figcaption>
+          <div class="sketch">
+            <div class="sketch-header">
+              <strong>TCT</strong>
+              <div class="sketch-nav"><span>Home</span><span>Activities</span><span>Resources</span></div>
+            </div>
+            <div class="sketch-section"><strong>Welcome</strong></div>
+            <div class="sketch-section">
+              <strong>Activity Catalog Preview</strong>
+              <ul class="sketch-cards">
+                <li>Activity</li>
+                <li>Activity</li>
+              </ul>
+            </div>
+            <div class="sketch-section">
+              <strong>Tools</strong>
+              <ul class="sketch-cards tool-cards">
+                <li>Ary the Parrot</li>
+                <li>EvaluatIA.net</li>
+                <li>Habilmind</li>
+                <li>NetAcad</li>
+              </ul>
+            </div>
+          </div>
+        </figure>
+
+        <figure class="wireframe wireframe-desktop">
+          <figcaption>Desktop Home Page</figcaption>
+          <div class="sketch">
+            <div class="sketch-header">
+              <strong>TCT</strong>
+              <div class="sketch-nav"><span>Home</span><span>Activities</span><span>Resources</span></div>
+            </div>
+            <div class="sketch-section"><strong>Welcome</strong></div>
+            <div class="sketch-section">
+              <strong>Activity Catalog Preview</strong>
+              <ul class="sketch-cards">
+                <li>Activity</li>
+                <li>Activity</li>
+              </ul>
+            </div>
+            <div class="sketch-section">
+              <strong>Tools</strong>
+              <ul class="sketch-cards tool-cards">
+                <li>Ary the Parrot</li>
+                <li>EvaluatIA.net</li>
+                <li>Habilmind</li>
+                <li>NetAcad</li>
+              </ul>
+            </div>
+          </div>
+        </figure>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
