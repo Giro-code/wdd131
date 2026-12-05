@@ -1,0 +1,27 @@
+* { box-sizing: border-box; }
+:root { color-scheme: light; font-family: Arial, Helvetica, sans-serif; color: #19141c; background: #fff; }
+body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; line-height: 1.5; }
+header, footer { background: #310d35; color: #fff; text-align: center; padding: 1.25rem 1rem; }
+h1 { margin: 0; font-size: clamp(1.7rem, 5vw, 2.4rem); }
+main { width: min(100% - 2rem, 42rem); margin: 1.5rem auto; flex: 1; }
+form, .confirmation { background: #e3dfe4; border: 1px solid #aaa2ad; border-radius: .5rem; padding: clamp(1rem, 4vw, 2rem); }
+form { display: grid; gap: 1.5rem; }
+.field { display: grid; gap: .4rem; }
+label, legend { font-weight: 600; }
+fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+legend { padding: 0; margin-bottom: .35rem; }
+.hint { margin: 0; color: #403748; font-size: .95rem; }
+.optional { font-size: .9rem; color: #34245e; font-weight: normal; }
+select, input[type="date"], input[type="text"], textarea { width: 100%; min-width: 0; min-height: 48px; font: inherit; color: #19141c; background: #fff; border: 1px solid #807785; border-radius: .2rem; padding: .65rem; }
+textarea { resize: vertical; }
+.ratings { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: .15rem; }
+.ratings label { display: flex; flex-direction: column; align-items: center; justify-content: space-between; min-height: 60px; font-size: clamp(.72rem, 3.2vw, 1.15rem); cursor: pointer; }
+input[type="radio"], input[type="checkbox"] { width: 24px; height: 24px; margin: 0; accent-color: #310d35; flex-shrink: 0; }
+.check { display: flex; align-items: center; gap: .7rem; min-height: 44px; cursor: pointer; font-weight: normal; }
+input[type="submit"], .button { display: block; width: 100%; min-height: 48px; padding: .8rem; background: #310d35; color: #fff; font: inherit; font-weight: bold; border: 1px solid #310d35; border-radius: .3rem; cursor: pointer; text-align: center; text-decoration: none; }
+input[type="submit"]:hover, .button:hover { background: #4e2054; }
+:focus-visible { outline: 3px solid #174b90; outline-offset: 3px; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+footer p { margin: .3rem 0; }
+.confirmation h2 { margin-top: 0; }
+.confirmation .button { margin-top: 1.5rem; }

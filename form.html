@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Share your product experience, rating and useful features.">
+  <meta name="author" content="Elio Díaz Jiménez">
+  <title>Product Review | WDD 131</title>
+  <link rel="stylesheet" href="styles/form.css">
+  <script src="scripts/form.js" defer></script>
+</head>
+<body>
+  <header><h1>Product Review</h1></header>
+  <main>
+    <form method="get" action="review.html">
+      <p class="hint">Fields marked * are required.</p>
+      <div class="field">
+        <label for="product">Product Name *</label>
+        <select id="product" name="product" required>
+          <option value="" disabled selected>Select a Product ...</option>
+        </select>
+      </div>
+      <fieldset>
+        <legend>Overall Rating *</legend>
+        <div class="ratings">
+          <label for="rating1"><span aria-hidden="true">☆</span><span class="sr-only">1 star</span><input type="radio" id="rating1" name="rating" value="1" required></label>
+          <label for="rating2"><span aria-hidden="true">☆☆</span><span class="sr-only">2 stars</span><input type="radio" id="rating2" name="rating" value="2" required></label>
+          <label for="rating3"><span aria-hidden="true">☆☆☆</span><span class="sr-only">3 stars</span><input type="radio" id="rating3" name="rating" value="3" required></label>
+          <label for="rating4"><span aria-hidden="true">☆☆☆☆</span><span class="sr-only">4 stars</span><input type="radio" id="rating4" name="rating" value="4" required></label>
+          <label for="rating5"><span aria-hidden="true">☆☆☆☆☆</span><span class="sr-only">5 stars</span><input type="radio" id="rating5" name="rating" value="5" required></label>
+        </div>
+      </fieldset>
+      <div class="field">
+        <label for="installation">Date of Installation *</label>
+        <input type="date" id="installation" name="installation" required>
+      </div>
+      <fieldset>
+        <legend>Which features did you find useful in the product?</legend>
+        <p class="hint"><em>(Check all that apply)</em></p>
+        <label class="check" for="durability"><input type="checkbox" id="durability" name="features" value="durability"> Durability</label>
+        <label class="check" for="ease"><input type="checkbox" id="ease" name="features" value="ease-of-use"> Ease of Use</label>
+        <label class="check" for="performance"><input type="checkbox" id="performance" name="features" value="performance"> Performance</label>
+        <label class="check" for="design"><input type="checkbox" id="design" name="features" value="design"> Design</label>
+      </fieldset>
+      <div class="field">
+        <label for="written-review">Written Review <span class="optional">(Optional)</span></label>
+        <textarea id="written-review" name="review" rows="6"></textarea>
+      </div>
+      <div class="field">
+        <label for="username">Your Name <span class="optional">(Optional)</span></label>
+        <input type="text" id="username" name="username" autocomplete="name">
+      </div>
+      <input type="submit" value="Post Review">
+    </form>
+  </main>
+  <footer><p>©<span id="year"></span> Elio Díaz Jiménez | Dominican Republic</p><p>Last Modification: <span id="lastModified"></span></p></footer>
+</body>
+</html>
