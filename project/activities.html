@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore Tech Class Toolkit Arduino activities by grade level and save your favorites.">
+  <title>Activities | Tech Class Toolkit</title>
+  <link rel="stylesheet" href="siteplan.css">
+  <link rel="stylesheet" href="styles/activities.css">
+  <link rel="stylesheet" href="styles/toolkit.css">
+</head>
+<body>
+  <nav class="toolkit-nav" aria-label="Main navigation">
+    <div class="page-width toolkit-nav-inner">
+      <span class="toolkit-name">Tech Class Toolkit</span>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="activities.html" aria-current="page">Activities</a></li>
+        <li><a href="resources.html">Resources</a></li>
+      </ul>
+    </div>
+  </nav>
+  <header class="page-header">
+    <div class="page-width">
+      <h1>Activities</h1>
+    </div>
+  </header>
+
+  <main class="page-width">
+    <div class="activity-filter">
+      <label for="grade-filter">Grade level</label>
+      <select id="grade-filter" name="grade">
+        <option value="all">All grades</option>
+        <option value="1">Year 1</option>
+        <option value="2">Year 2</option>
+        <option value="3">Year 3</option>
+        <option value="4">Year 4</option>
+        <option value="5">Year 5</option>
+        <option value="6">Year 6</option>
+      </select>
+    </div>
+
+    <section>
+      <h2 id="beak-activity-title">Program Ary's Beak with Arduino</h2>
+      <p>Grade levels: Secondary school, Years 1-6</p>
+      <p>Difficulty: Beginner</p>
+      <button class="activity-favorite" type="button" data-favorite="ary-beak"
+        aria-labelledby="beak-favorite-label beak-activity-title" aria-pressed="false" hidden>
+        <span class="favorite-icon" aria-hidden="true"></span>
+        <span id="beak-favorite-label">Favorite</span>
+      </button>
+      <p class="favorite-status" role="status"></p>
+
+      <h3>Learning objective</h3>
+      <p>Students will program an Arduino Uno to control a servomotor that opens and closes Ary's beak.</p>
+
+      <h3>Materials per team</h3>
+      <ul>
+        <li>Arduino Uno</li>
+        <li>Servomotor</li>
+        <li>Jumper wires</li>
+        <li>Breadboard</li>
+        <li>USB cable</li>
+        <li>3D-printed parts for Ary's beak</li>
+      </ul>
+
+      <h3>Activity</h3>
+      <ol>
+        <li>Assemble Ary's 3D-printed beak and attach it to the servomotor.</li>
+        <li>Connect the servomotor to the Arduino Uno and open the sample sketch.</li>
+        <li>Adapt the sketch so the beak opens, stays open for one second, and then closes.</li>
+        <li>Demonstrate three complete cycles.</li>
+      </ol>
+    </section>
+
+    <section id="approach-activity">
+      <h2 id="approach-activity-title">Detect When Someone Approaches Ary</h2>
+      <p>Grade levels: Secondary school, Years 4-6</p>
+      <p>Difficulty: Intermediate</p>
+      <button class="activity-favorite" type="button" data-favorite="ary-approach"
+        aria-labelledby="approach-favorite-label approach-activity-title" aria-pressed="false" hidden>
+        <span class="favorite-icon" aria-hidden="true"></span>
+        <span id="approach-favorite-label">Favorite</span>
+      </button>
+      <p class="favorite-status" role="status"></p>
+
+      <h3>Learning objective</h3>
+      <p>Students will use an Arduino and an ultrasonic sensor to detect when someone approaches Ary.</p>
+
+      <h3>Expected behavior</h3>
+      <p>When the ultrasonic sensor detects someone at a distance of 50 cm or less, Ary will move its beak and wings.</p>
+
+      <h3>Materials per team</h3>
+      <ul>
+        <li>1 Arduino board</li>
+        <li>4 SG90 servo motors</li>
+        <li>1 HC-SR04 ultrasonic distance sensor</li>
+        <li>Network cables</li>
+        <li>Jumper wires for pin connections</li>
+        <li>1 5 V battery</li>
+        <li>1 breadboard</li>
+      </ul>
+
+      <h3>Activity</h3>
+      <ol>
+        <li>Open a new Arduino sample sketch for the HC-SR04 and check that it reads distance.</li>
+        <li>Adapt the sketch to detect when someone is 50 cm away or closer.</li>
+        <li>Add the code to move Ary's beak and wings when the sensor detects someone within that range.</li>
+        <li>Demonstrate that Ary moves its beak and wings when someone approaches within 50 cm.</li>
+      </ol>
+    </section>
+  </main>
+  <footer class="toolkit-footer">
+    <div class="page-width"><a href="references.html">References</a></div>
+  </footer>
+  <script>
+    // OpenAI Codex assisted with implementing and testing the grade filter.
+    const gradeFilter = document.querySelector("#grade-filter");
+    const approachActivity = document.querySelector("#approach-activity");
+
+    function updateActivityFilter() {
+      const selectedGrade = gradeFilter.value;
+      const showApproachActivity = selectedGrade === "all" || Number(selectedGrade) >= 4;
+      approachActivity.hidden = !showApproachActivity;
+    }
+
+    gradeFilter.addEventListener("change", updateActivityFilter);
+    window.addEventListener("pageshow", updateActivityFilter);
+    updateActivityFilter();
+
+    // OpenAI Codex assisted with implementing and testing favorites and localStorage.
+    document.querySelectorAll(".activity-favorite").forEach((button) => {
+      const storageKey = `tct.favorite.${button.dataset.favorite}`;
+      const status = button.nextElementSibling;
+
+      try {
+        button.setAttribute("aria-pressed", `${localStorage.getItem(storageKey) === "true"}`);
+      } catch {
+        // Leave the initial state in place if storage is unavailable.
+      }
+      button.hidden = false;
+
+      button.addEventListener("click", () => {
+        const isFavorite = button.getAttribute("aria-pressed") !== "true";
+
+        try {
+          localStorage.setItem(storageKey, `${isFavorite}`);
+          status.textContent = ``;
+        } catch {
+          status.textContent = `This change could not be saved and will reset when you reload.`;
+        }
+
+        button.setAttribute("aria-pressed", `${isFavorite}`);
+      });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,176 @@
+.toolkit-nav {
+  background: var(--blue);
+  color: white;
+}
+
+.toolkit-nav-inner,
+.toolkit-nav ul {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.toolkit-nav-inner {
+  justify-content: space-between;
+  align-items: center;
+  gap: 0 1rem;
+  padding-block: 0.5rem;
+}
+
+.toolkit-name {
+  font: bold 1.25rem Georgia, serif;
+}
+
+.toolkit-nav ul {
+  gap: 0.125rem;
+  padding: 0;
+  list-style: none;
+}
+
+.toolkit-nav li {
+  margin: 0;
+}
+
+.toolkit-nav a,
+.toolkit-footer a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: inherit;
+  text-underline-offset: 0.2em;
+}
+
+.toolkit-nav a {
+  padding-inline: 0.65rem;
+  border-radius: 0.375rem;
+  text-decoration: none;
+}
+
+.toolkit-nav a:hover {
+  text-decoration: underline;
+}
+
+.toolkit-nav a[aria-current="page"] {
+  background: var(--green);
+  color: var(--blue);
+  font-weight: bold;
+}
+
+.toolkit-footer {
+  padding-block: 0.5rem;
+  border-top: 1px solid var(--border);
+  background: var(--green);
+  font-weight: bold;
+}
+
+a {
+  color: var(--blue);
+}
+
+:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
+.toolkit-nav a:focus-visible {
+  outline-color: white;
+}
+
+.tool-image {
+  display: block;
+  width: 100%;
+  height: 10rem;
+  margin: 0.25rem 0 0.75rem;
+  border-radius: 0.25rem;
+  object-fit: contain;
+}
+
+.resource-form {
+  display: grid;
+  max-width: 36rem;
+  gap: 0.5rem;
+  margin-top: 1rem;
+  padding: 1rem;
+  border-radius: 0.375rem;
+  background: var(--green);
+}
+
+.resource-form label {
+  font-weight: bold;
+}
+
+.resource-form input,
+.resource-form textarea {
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  margin-bottom: 0.5rem;
+  padding: 0.5rem;
+  border: 1px solid var(--blue);
+  border-radius: 0.25rem;
+  background: white;
+  color: var(--blue);
+  font: inherit;
+}
+
+.resource-form textarea {
+  resize: vertical;
+}
+
+.toolkit-button {
+  justify-self: start;
+  min-height: 44px;
+  padding: 0.5rem 1rem;
+  border: 0;
+  border-radius: 0.375rem;
+  background: var(--blue);
+  color: white;
+  font: inherit;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.toolkit-button:hover {
+  text-decoration: underline;
+}
+
+.toolkit-button:focus-visible {
+  outline-color: var(--blue);
+}
+
+#draft-status {
+  margin: 0;
+}
+
+.resource-form #draft-status:empty {
+  display: none;
+}
+
+.checklist {
+  list-style-type: "☐  ";
+}
+
+.print-button {
+  margin-top: 1rem;
+}
+
+@media (max-width: 34rem) {
+  .toolkit-nav-inner {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+}
+
+@media print {
+  .toolkit-nav,
+  .toolkit-footer,
+  main > section:not(.print-checklist),
+  .print-button {
+    display: none;
+  }
+
+  .page-header {
+    padding-block: 0.5rem;
+    background: transparent;
+  }
+}
